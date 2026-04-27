@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | i-emhana.kz</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="login-page">
+<div class="login-card">
+    <div class="login-logo">
+        <div class="logo-big">i-emhana.kz</div>
+        <p>Система учёта приёмов пациентов</p>
+    </div>
+
+    {% if form.non_field_errors %}
+    <div class="alert alert-error">{{ form.non_field_errors.0 }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label class="form-label">Имя пользователя</label>
+            <input type="text" name="username" class="form-control" placeholder="admin" autofocus>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Пароль</label>
+            <input type="password" name="password" class="form-control" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">Войти</button>
+    </form>
+</div>
+</body>
+</html>

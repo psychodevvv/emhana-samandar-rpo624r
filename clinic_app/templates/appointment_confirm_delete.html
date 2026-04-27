@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Удалить приём{% endblock %}
+{% block topbar_title %}Удалить приём{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-title">Подтверждение удаления</div>
+</div>
+<div class="card form-card">
+    <div class="card-body">
+        <p style="margin-bottom:20px;">Вы уверены, что хотите удалить приём?</p>
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:16px;margin-bottom:24px;">
+            <div><strong>Пациент:</strong> {{ appointment.patient.full_name }}</div>
+            <div><strong>Врач:</strong> {{ appointment.doctor.full_name }}</div>
+            <div><strong>Дата:</strong> {{ appointment.date|date:"d.m.Y" }} в {{ appointment.time|time:"H:i" }}</div>
+        </div>
+        <form method="post" style="display:flex;gap:10px;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Удалить</button>
+            <a href="{% url 'appointments_list' %}" class="btn btn-outline">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
